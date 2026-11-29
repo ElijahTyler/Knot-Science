@@ -231,7 +231,7 @@ class Knot:
             dir1 = self.crossings[t].dir
             dir2 = self.crossings[t + 1].dir
 
-            d = (dir1 + dir2) % 4 # FIXME
+            d = (dir1 + dir2) % 4
 
             coords_to_change = self.crossings[t].knot_piece.coords
 
@@ -284,8 +284,8 @@ class Knot:
             # print(coords_1_dir_a, coords_1_dir_b)
             # print(coords_2_dir_a, coords_2_dir_b)
 
-            dir1 = (coords_1_dir_a + coords_1_dir_b) % 4 # FIXME
-            dir2 = (coords_2_dir_a + coords_2_dir_b) % 4 # FIXME
+            dir1 = (coords_1_dir_a + coords_1_dir_b) % 4
+            dir2 = (coords_2_dir_a + coords_2_dir_b) % 4
 
             # if the crossings are A and B and they go ABBA, we're good
             # if they go ABAB, we gotta flip em
