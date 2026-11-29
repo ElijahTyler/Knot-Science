@@ -47,10 +47,6 @@ Code moves a knot in code without changing the knot structure in the same way
 
 - $10
 
-**KnotEditor**:
-
-- make the cap piece show up when you let go of the mouse on a 1 or 2 (this is literally what the code is gonna look like but I'm writing this in bed at 12:56am so I'll do it tomorrow (later today))
-
 ## Credits
 
 Michael Reed: for getting me excited about tying rope into fun shapes
