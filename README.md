@@ -12,7 +12,7 @@ Pretty much a sandbox for you to try and run tests on your knot if you feel like
 
 ## Knot
 
-Guys reidemeister() freaking identifies slipknots by utilizing the Reidemeister moves in a way that is provably analogous to ambient isotopies in 3D space
+Guys reidemeister() freaking identifies slipknots by performing Reidemeister moves in a way that is provably analogous to ambient isotopies in 3D space
 
 Now, I know what you're thinking. "Erm in English please?"
 
