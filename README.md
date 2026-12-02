@@ -1,24 +1,25 @@
 # Knot Science
 
-The idea is to figure out a way to model knots on a 2D grid.
+Modeling a <u>knot</u> on a 2D grid - and then doing <u>science</u>
 
 ## KnotEditor
 
-The fun part! You get to draw out your knots. KnotSolver will run properly iff you have one knot at a time AND the ends of your knot are capped (use the end pieces).
+The fun part! You get to draw out your knots. To make sure KnotSolver behaves as intended, make sure:
+
+1. you have <u>one</u> continuous line
+2. the knot is <u>open</u> (use end pieces) or <u>closed</u> (no loose ends)
 
 ## KnotSolver
 
-Pretty much a sandbox for you to try and run tests on your knot if you feel like it or whatever
+A sandbox for you to play around with your knot you just drew (or loaded from the knots/ folder).
 
 ## Knot
 
-Guys reidemeister() freaking identifies slipknots by performing Reidemeister moves in a way that is provably analogous to ambient isotopies in 3D space
+Guys reidemeister() freaking identifies slipknots by making Reidemeister moves in a way that is provably analogous to ambient isotopies in 3D space
 
 Now, I know what you're thinking. "Erm in English please?"
 
-Human moves a knot in real life without changing the knot structure
-
-Code moves a knot in code without changing the knot structure in the same way
+Human moves a knot in real life while conserving the knot structure -> Code moves a knot in grid while conserving the knot structure in the same way
 
 ### Controls
 
@@ -39,13 +40,24 @@ Code moves a knot in code without changing the knot structure in the same way
 | A | S | D | F | ![Keyboard guide](assets/keyboard_guide_row3.png) |
 | Z | X | C | V | ![Keyboard guide](assets/keyboard_guide_row4.png) |
 
-<!-- ![Keyboard guide](assets/keyboard_guide.png) -->
+- 1, 2: straight pieces
+- 3, 4: crossings
+- Q, W, E, R: corners
+- A, S: double corners
+- D, X, C, V: end pieces
+- F: dot (no purpose when drawing a knot)
+- Z: blank
 
 ## TODO
 
-**Knot sure**:
+- **How do you define a knot?**
 
-- $10
+    - Conway notation might be the answer, do more research
+    - twist knots vs. torus knots: maybe tell which is which?
+
+- potentially implement live feed of knot's properties in terminal output (update when props change)
+
+- poke around katlas more
 
 ## Credits
 

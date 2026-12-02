@@ -7,11 +7,17 @@ from KnotEditor import make_new_knot_array
 class Knot:
     def __init__(self, pieces):
         self.pieces = self.ints_to_tiles(pieces)
+        if len(self.find_ends_of_knot()) == 2:
+            self.type = 1 # open knot
+        else:
+            self.type = 0 # closed knot
         self.update()
 
     def update(self):
-        self.knot = self.trace()
-        self.tonk = self.trace(None, True)
+        if self.type == 1:
+            self.knot = self.trace()
+        else:
+            self.knot = self.trace_loop()
         self.knot_coords = self.get_trace_coords()
         self.crossings = self.notate_crossings()
 
@@ -31,6 +37,13 @@ class Knot:
                 if cell.id_num in [9, 10, 11, 12]: # dots are the ends
                     ends.append(self.pieces[i][j])
         return ends if len(ends) == 2 else []
+
+    def find_some_piece_of_knot(self):
+        for i, row in enumerate(self.pieces):
+            for j, cell in enumerate(row):
+                if cell.id_num not in [0, 9, 10, 11, 12]: # not empty or dot
+                    return self.pieces[i][j]
+        return None
 
     def find_regions(self):
         # identify regions in the 2d view of the knot
@@ -73,8 +86,15 @@ class Knot:
         # TODO
         pass
 
+    def trace_loop(self):
+        return self.trace(self.find_some_piece_of_knot())
+
     def trace(self, starting_point: KnotPiece = None, reverse=False):
-        end_pieces = self.find_ends_of_knot()
+        if self.type == 1:
+            end_pieces = self.find_ends_of_knot()
+        else:
+            starting_point = self.find_some_piece_of_knot()
+            end_pieces = [starting_point]
 
         if end_pieces == []: # The Santa Clause
             print("no end pieces found")
@@ -98,7 +118,7 @@ class Knot:
 
         idx_dirs = [(0, 1), (-1, 0), (0, -1), (1, 0)] # right, up, left, down
 
-        while (current_i, current_j) not in [end_pieces[0].coords, end_pieces[1].coords] or len(visited_list) == 1:
+        while (current_i, current_j) not in [x.coords for x in end_pieces] or len(visited_list) == 1:
             # 1. check current tile's adjacency (only one should show up in the direction we're going)
             # 2. go to the new tile 
             # 3. block off the adjacency behind the new tile
